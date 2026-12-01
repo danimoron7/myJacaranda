@@ -1,4 +1,10 @@
-export default function NoticeBell({ unreadCount }) {
+import { useContext } from "react";
+import { NoticesContext } from "../context/NoticesContext";
+
+export default function NoticeBell() {
+
+  const { unreadCount } = useContext(NoticesContext)
+
   return (
     <div className="notice-bell" title={`${unreadCount} avisos sin leer`}>
       <span className="notice-bell__icon" aria-hidden="true">🔔</span>

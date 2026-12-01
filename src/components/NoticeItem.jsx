@@ -1,4 +1,10 @@
-export default function NoticeItem({ notice, markAsRead }) {
+import { useContext } from "react";
+import { NoticesContext } from "../context/NoticesContext";
+
+export default function NoticeItem({ notice }) {
+
+  const { markAsRead } = useContext(NoticesContext);
+
   return (
     <li className={notice.read ? 'notice notice--read' : 'notice'}>
       <div>

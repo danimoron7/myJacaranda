@@ -1,4 +1,13 @@
-export default function Footer({ user, unreadCount }) {
+import { useContext } from "react";
+import { NoticesContext } from "../context/NoticesContext";
+import { AuthContext } from "../context/AuthContext";
+
+export default function Footer() {
+
+  const { user} = useContext(AuthContext);
+  const { unreadCount} = useContext(NoticesContext);
+
+
   return (
     <footer className="footer">
       <span>IES Jacarandá · Brenes</span>
