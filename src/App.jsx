@@ -13,11 +13,6 @@ const initialNotices = [
 // REGLA DE LA ACTIVIDAD: todo el estado compartido vive aquí, en App,
 // y baja al resto de componentes por props, nivel a nivel.
 export default function App() {
-  // Fase 2: sesión de usuario
-  const [user, setUser] = useState(null);
-
-  const login = (name, role, group) => setUser({ name, role, group });
-  const logout = () => setUser(null);
 
   // Fase 3: avisos
   const [notices, setNotices] = useState(initialNotices);
@@ -29,7 +24,7 @@ export default function App() {
   const unreadCount = notices.filter((n) => !n.read).length;
 
   return (
-    <AuthContext value={{ user, login, logout }}>
+    <AuthContext>
       <NoticesContext value={{ notices, markAsRead, unreadCount }}>
         <Layout />
       </NoticesContext>

@@ -1,5 +1,5 @@
-import { useState, useContext } from 'react';
-import { AuthContext } from '../context/AuthContext';
+import { useState } from 'react';
+import { useAuth } from '../hooks/useAuth';
 
 const menus = {
   alumno: ['Inicio', 'Mis notas', 'Horario', 'Tareas'],
@@ -7,7 +7,9 @@ const menus = {
 };
 
 export default function SidebarMenu() {
-    const { user } = useContext(AuthContext);
+    // const { user } = useContext(AuthContext);
+    const { user } = useAuth();
+
   
   // Estado local: solo a este componente le importa qué opción está marcada
   const [active, setActive] = useState('Inicio');

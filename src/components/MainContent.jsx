@@ -1,11 +1,12 @@
 import LoginForm from './LoginForm';
 import Dashboard from './Dashboard';
-import { useContext } from 'react';
-import { AuthContext } from '../context/AuthContext';
+import { useAuth } from '../hooks/useAuth';
 
 // Usa user para decidir qué vista pintar; login, notices y markAsRead solo los reenvía.
 export default function MainContent() {
-  const { user } = useContext(AuthContext);
+  // const { user } = useContext(AuthContext);
+  const { user } = useAuth();
+
 
 
   return (

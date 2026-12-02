@@ -1,9 +1,10 @@
-import { useContext } from 'react';
 import Avatar from './Avatar';
-import { AuthContext } from '../context/AuthContext';
+import { useAuth } from '../hooks/useAuth';
 
 export default function UserMenu() {
-  const {user, logout} = useContext(AuthContext);
+  // const {user, logout} = useContext(AuthContext);
+  const { user, logout } = useAuth();
+
 
   if (!user) {
     return (

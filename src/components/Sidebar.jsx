@@ -1,9 +1,10 @@
-import { useContext } from 'react';
+import { useAuth } from '../hooks/useAuth';
 import SidebarMenu from './SidebarMenu';
-import { AuthContext } from '../context/AuthContext';
 
 export default function Sidebar() {
-  const { user } = useContext(AuthContext);
+  // const { user } = useContext(AuthContext);
+  const { user } = useAuth();
+
 
   if (!user) return null;
 
