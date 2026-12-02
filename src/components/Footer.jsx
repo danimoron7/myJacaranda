@@ -1,13 +1,11 @@
-import { useContext } from "react";
-import { NoticesContext } from "../context/NoticesContext";
 import { useAuth } from "../hooks/useAuth";
+import { useNotices } from "../hooks/useNotices";
 
 export default function Footer() {
 
   // const { user } = useContext(AuthContext);
   const { user } = useAuth();
-
-  const { unreadCount } = useContext(NoticesContext);
+  const { unreadCount } = useNotices();
 
 
   return (

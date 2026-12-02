@@ -1,10 +1,10 @@
-import { useContext } from 'react';
 import Avatar from './Avatar';
-import { AuthContext } from '../context/AuthContext';
+import { useAuth } from '../hooks/useAuth';
 
 export default function WelcomeCard() {
 
-  const { user } = useContext(AuthContext);
+  //const { user } = useContext(AuthContext);
+  const { user } = useAuth();
 
 
   const firstName = user.name.split(' ')[0];

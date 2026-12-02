@@ -1,33 +1,14 @@
-import { useState } from 'react';
 import Layout from './components/Layout';
-import { AuthContext } from './context/AuthContext';
-import { NoticesContext } from './context/NoticesContext';
+import { AuthProvider } from './context/AuthProvider';
+import { NoticesProvider } from './context/NoticesProvider';
 
-// Avisos de partida (fase 3)
-const initialNotices = [
-  { id: 1, title: 'Entrega del proyecto de DWEC', date: '28/11', read: false },
-  { id: 2, title: 'Simulacro de evacuación el jueves', date: '27/11', read: false },
-  { id: 3, title: 'Nuevo horario de tutorías', date: '20/11', read: true },
-];
 
-// REGLA DE LA ACTIVIDAD: todo el estado compartido vive aquí, en App,
-// y baja al resto de componentes por props, nivel a nivel.
 export default function App() {
-
-  // Fase 3: avisos
-  const [notices, setNotices] = useState(initialNotices);
-
-  const markAsRead = (id) =>
-    setNotices(notices.map((n) => (n.id === id ? { ...n, read: true } : n)));
-
-  // Valor derivado: se calcula, no se guarda en otro estado
-  const unreadCount = notices.filter((n) => !n.read).length;
-
   return (
-    <AuthContext>
-      <NoticesContext value={{ notices, markAsRead, unreadCount }}>
+    <AuthProvider>
+      <NoticesProvider>
         <Layout />
-      </NoticesContext>
-    </AuthContext>
+      </NoticesProvider>
+    </AuthProvider>
   );
 }

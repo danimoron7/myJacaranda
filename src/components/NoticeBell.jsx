@@ -1,9 +1,9 @@
-import { useContext } from "react";
-import { NoticesContext } from "../context/NoticesContext";
+import { useNotices } from "../hooks/useNotices";
 
 export default function NoticeBell() {
 
-  const { unreadCount } = useContext(NoticesContext)
+  //const { unreadCount } = useContext(NoticesContext)
+  const { unreadCount } = useNotices();
 
   return (
     <div className="notice-bell" title={`${unreadCount} avisos sin leer`}>

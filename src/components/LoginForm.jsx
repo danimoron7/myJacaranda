@@ -1,8 +1,9 @@
-import { useContext, useState } from 'react';
-import { AuthContext } from '../context/AuthContext';
+import { useState } from 'react';
+import { useAuth } from '../hooks/useAuth';
 
 export default function LoginForm() {
-  const { login } = useContext(AuthContext);
+  //const { login } = useContext(AuthContext);
+  const { login } = useAuth();
 
   // Estado local: lo que se teclea no le interesa a nadie más
   const [name, setName] = useState('');

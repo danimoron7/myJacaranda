@@ -1,11 +1,11 @@
-import { useContext } from 'react';
 import NoticeItem from './NoticeItem';
-import { NoticesContext } from '../context/NoticesContext';
+import { useNotices } from '../hooks/useNotices';
 
 // Usa notices para pintar la lista; markAsRead solo lo reenvía.
 export default function NoticeList() {
 
-  const { notices } = useContext(NoticesContext);
+  // const { notices } = useContext(NoticesContext);
+  const { notices } = useNotices();
 
   return (
     <article className="card">
